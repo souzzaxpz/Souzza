@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin - Adicionar Filme</title>
+</head>
+<body>
+  <h1>Adicionar Filme</h1>
+  <form id="form">
+    <input type="text" id="nome" placeholder="Nome do filme" required><br><br>
+    <input type="text" id="capa" placeholder="Link da imagem da capa" required><br><br>
+    <input type="text" id="link" placeholder="Link do vídeo incorporado" required><br><br>
+    <button type="submit">Salvar</button>
+  </form>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-app.js";
+    import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBt9dgHLs9rfIAqsgivI_YU3QUfrGe9vSA",
+      authDomain: "filme-32eb1.firebaseapp.com",
+      projectId: "filme-32eb1",
+      storageBucket: "filme-32eb1.firebasestorage.app",
+      messagingSenderId: "701725176147",
+      appId: "1:701725176147:web:8868528ade7adc098c71a6",
+      measurementId: "G-PETWMY5H40"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const form = document.getElementById("form");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const nome = document.getElementById("nome").value;
+      const capa = document.getElementById("capa").value;
+      const link = document.getElementById("link").value;
+
+      try {
+        await addDoc(collection(db, "filmes"), { nome, capa, link });
+        alert("Filme adicionado com sucesso!");
+        form.reset();
+      } catch (error) {
+        console.error("Erro ao salvar:", error);
+        alert("Erro ao salvar filme.");
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <title>Filmes</title>
+  <style>
+    body { font-family: sans-serif; background: #111; color: #fff; text-align: center; }
+    .filme { margin: 20px; padding: 10px; background: #222; border-radius: 10px; }
+    iframe { width: 90%; height: 300px; border: none; }
+    img { max-width: 200px; border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <h1>🎥 Meus Filmes</h1>
+  <div id="filmes"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-app.js";
+    import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBt9dgHLs9rfIAqsgivI_YU3QUfrGe9vSA",
+      authDomain: "filme-32eb1.firebaseapp.com",
+      projectId: "filme-32eb1",
+      storageBucket: "filme-32eb1.firebasestorage.app",
+      messagingSenderId: "701725176147",
+      appId: "1:701725176147:web:8868528ade7adc098c71a6",
+      measurementId: "G-PETWMY5H40"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const filmesDiv = document.getElementById("filmes");
+
+    async function carregarFilmes() {
+      const filmesSnapshot = await getDocs(collection(db, "filmes"));
+      filmesSnapshot.forEach((doc) => {
+        const filme = doc.data();
+        const el = document.createElement("div");
+        el.className = "filme";
+        el.innerHTML = `
+          <h2>${filme.nome}</h2>
+          <img src="${filme.capa}" alt="${filme.nome}" />
+          <iframe src="${filme.link}" allowfullscreen></iframe>
+        `;
+        filmesDiv.appendChild(el);
+      });
+    }
+
+    carregarFilmes();
+  </script>
+</body>
+</html>
